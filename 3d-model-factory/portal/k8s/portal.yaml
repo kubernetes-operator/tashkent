@@ -16,7 +16,7 @@ spec:
       serviceAccountName: model-portal
       containers:
         - name: model-portal
-          image: registry.local.cloud:5000/model-factory/model-portal:latest
+          image: registry.local.cloud:5000/model-factory/model-portal:293ff9c2f081
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
