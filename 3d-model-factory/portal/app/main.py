@@ -157,9 +157,17 @@ class GenerationJob(Base):
 
 app = FastAPI(title="3D Model Factory Portal")
 
+from web_access import install as install_web_access
+web_accounts = install_web_access(app,engine)
+
 
 templates = Jinja2Templates(directory=str(TEMPLATE_DIR))
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+@app.get("/settings", response_class=HTMLResponse)
+def personal_settings(request: Request):
+    return templates.TemplateResponse(request=request, name="settings.html", context={})
+
 
 
 @app.on_event("startup")
@@ -416,7 +424,7 @@ def debug():
         f"TEMPLATE_EXISTS={TEMPLATE_DIR.exists()}",
         f"STATIC_DIR={STATIC_DIR}",
         f"STATIC_EXISTS={STATIC_DIR.exists()}",
-        f"DATABASE_URL={DATABASE_URL}",
+        "DATABASE_URL=[configured]",
         f"NAMESPACE={NAMESPACE}",
         f"WORKER_IMAGE={WORKER_IMAGE}",
         f"OUTPUT_DIR={OUTPUT_DIR}",
